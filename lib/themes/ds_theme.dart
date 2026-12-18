@@ -73,12 +73,30 @@ class DSTheme {
   /// Roxo primário reforçado para botões preenchidos (elevated/FAB),
   /// garantindo contraste com o texto/ícone branco sobre ele.
   Color get primaryButton =>
-      isDark ? DSColors.primaryButtonDark : DSColors.primaryStrongLight;
+      isDark ? DSColors.primaryButtonDark : DSColors.tonalButtonLight;
+
+  Color get onPrimaryButton =>
+      isDark ? DSColors.onPrimary : DSColors.onTonalButtonLight;
+
+  BorderSide get primaryButtonSide => isDark
+      ? BorderSide.none
+      : BorderSide(color: DSColors.primaryLight.withValues(alpha: 0.33));
 
   /// Superfície levemente destacada (tom sutil de lavanda), usada em
   /// cabeçalhos de card, rodapés e bottom sheets.
   Color get surfaceSecondary =>
       isDark ? DSColors.surfaceSecondaryDark : DSColors.surfaceSecondaryLight;
+
+  Color get success => isDark ? DSColors.successDark : DSColors.successLight;
+
+  Color get successText =>
+      isDark ? DSColors.successTextDark : DSColors.successTextLight;
+
+  Color get priceChip =>
+      isDark ? DSColors.priceChipDark : DSColors.priceChipLight;
+
+  Color get priceChipText =>
+      isDark ? DSColors.priceChipTextDark : DSColors.priceChipTextLight;
 
   SystemUiOverlayStyle get systemOverlayStyle =>
       theme.appBarTheme.systemOverlayStyle ??
@@ -125,13 +143,13 @@ class DSTheme {
       floatingActionButtonTheme: const FloatingActionButtonThemeData(
         elevation: 2,
         highlightElevation: 4,
-        backgroundColor: DSColors.primaryStrongLight,
-        foregroundColor: DSColors.onPrimary,
+        backgroundColor: DSColors.tonalButtonLight,
+        foregroundColor: DSColors.onTonalButtonLight,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: DSColors.primaryStrongLight,
-          foregroundColor: DSColors.onPrimary,
+          backgroundColor: DSColors.tonalButtonLight,
+          foregroundColor: DSColors.onTonalButtonLight,
           padding: EdgeInsets.symmetric(
             horizontal: DSSpacing.md,
             vertical: DSSpacing.sm,
