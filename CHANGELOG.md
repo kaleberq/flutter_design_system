@@ -1,3 +1,7 @@
+## 0.0.56 (2026-12-18)
+
+* Kan 244 trabalhar melhor o write mode (#58)
+
 ## 0.0.55 (2026-11-18)
 
 * fix: update Flutter and Dart SDK versions, replace material package… (#57)
