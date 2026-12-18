@@ -42,13 +42,21 @@ class DsButton extends StatelessWidget {
 
     switch (type) {
       case DsButtonType.elevated:
+        final bool tonal =
+            ThemeData.estimateBrightnessForColor(color) == Brightness.light;
+        final Color foreground = tonal
+            ? DSColors.onTonalButtonLight
+            : DSColors.onPrimary;
         return ElevatedButton(
           onPressed: onPressed,
           style: ElevatedButton.styleFrom(
             backgroundColor: color,
-            foregroundColor: DSColors.onPrimary,
+            foregroundColor: foreground,
             disabledBackgroundColor: color.withValues(alpha: 0.4),
-            disabledForegroundColor: DSColors.onPrimary.withValues(alpha: 0.7),
+            disabledForegroundColor: foreground.withValues(alpha: 0.7),
+            side: tonal
+                ? BorderSide(color: DSColors.primaryLight.withValues(alpha: 0.33))
+                : null,
             shape: _shape,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
