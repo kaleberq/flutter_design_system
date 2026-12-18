@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_design_system/enums/ds_button_type.dart';
+import 'package:flutter_design_system/themes/ds_theme.dart';
 import 'package:flutter_design_system/tokens/ds_colors.dart';
 import 'package:flutter_design_system/tokens/ds_radius.dart';
 import 'package:flutter_design_system/tokens/ds_spacing.dart';
@@ -9,7 +10,7 @@ class DsButton extends StatelessWidget {
   final VoidCallback? function;
   final bool isEnable;
   final DsButtonType type;
-  final Color color;
+  final Color? color;
   final TextStyle? typographyStyle;
   final Widget? iconLeft;
   final Widget? iconRight;
@@ -20,7 +21,7 @@ class DsButton extends StatelessWidget {
     required this.function,
     this.isEnable = true,
     this.type = DsButtonType.elevated,
-    this.color = DSColors.primary,
+    this.color,
     this.typographyStyle,
     this.iconLeft,
     this.iconRight,
@@ -33,6 +34,10 @@ class DsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final VoidCallback? onPressed = isEnable ? function : null;
+    final DSTheme ds = DSTheme.of(context);
+    final Color color =
+        this.color ??
+        (type == DsButtonType.elevated ? ds.primaryButton : ds.primaryText);
     final Widget child = _ButtonContent(
       text: text,
       typographyStyle: typographyStyle,
